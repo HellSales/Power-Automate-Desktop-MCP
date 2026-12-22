@@ -69,7 +69,7 @@ Offline coverage and mocked dispatch do not establish live behavior or execution
 | Native library navigation | Passive listing does not focus or alter controls; confirmed category scanning is separate from flow writes and never inserts actions |
 | Resumable structured plans | Same-session exact parameter prefix only; current process and complete visible inventory required; appends only remaining steps and never runs |
 | Full-catalog action intent resolution | Implemented for the bundled 619 indexed action records via `pad_resolve_actions`; ranked lexical discovery only, not execution authority |
-| All action parameter schemas and autonomous arbitrary action authoring | 123 registry adapters; 118 non-live-verified entries pending native Windows evidence |
+| All action parameter schemas and autonomous arbitrary action authoring | 200 registry adapters; 195 non-live-verified entries pending native Windows evidence |
 | Complex blocks, selector capture, subflows, native backup/restore, publish/import/export | Unsupported as semantic adapters |
 | Durable execution IDs/logs/debugging | Unsupported |
 
@@ -163,6 +163,14 @@ covers data-table and list reconciliation, file/folder, compression,
 cryptography, PDF and XML actions. Six Phase 4 entries remain blocked by missing
 native input or conditional-mapping evidence. Native verification remains
 pending for all Phase 4 entries. See [Phase 4 adapter coverage](PHASE4_STRUCTURED_ADAPTERS.md).
+
+## Phase 5 structured adapter expansion
+
+The authoritative structured registry now contains 200 entries. The 77 Phase 5
+entries cover native scripting, flow control, Azure/AWS/FTP, Outlook/Exchange,
+Excel/XML, browser/UIA, cryptography and related native PAD actions. Sensitive
+credential fields and unobserved controls remain fail-closed. See
+[Phase 5 adapter coverage](PHASE5_STRUCTURED_ADAPTERS.md).
 
 ## 2026-12 native authoring reliability update
 

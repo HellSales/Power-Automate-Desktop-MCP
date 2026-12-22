@@ -51,6 +51,33 @@ PHASE4_ACTION_NAMES = {
     "Read XML from file", "Execute XPath expression", "Write XML to file",
 }
 
+PHASE5_ACTION_NAMES = {
+    "Run .NET script", "Wait for web page content", "Get virtual machines",
+    "Modify user", "Hover mouse over UI element in window", "Close terminal session",
+    "Analyze text sentiment (Preview)", "Close SAP connection", "Hash from file with key",
+    "Create object", "Close SQL connection", "Landmark detection", "Throw custom error",
+    "Invoke FTP command", "Close Access", "Move mouse to image", "Set screen resolution",
+    "Create volume", "Retrieve email messages", "OCR", "Invoke LLM", "Run application",
+    "Safe search detection", "Download file(s) from FTP", "Save PowerPoint",
+    "Get available EC2 instances", "Close CMD session", "Remove XML element",
+    "Label detection", "Send Exchange email message", "Save Outlook email messages",
+    "Get table range from Excel worksheet", "Take screenshot of UI element",
+    "Attach to running Excel", "Delete disk", "Update work queue item processing notes",
+    "Update work queue item", "Copy Excel worksheet", "If process", "Show desktop",
+    "Get group info", "Get selected cell range from Excel worksheet", "End region",
+    "Get UI control", "Hash text with key", "Close Outlook", "Change working directory",
+    "Stop virtual machine", "Describe image", "Move mouse to text on screen (OCR)",
+    "Delete FTP file", "Get screen resolution", "Print document", "Rename object",
+    "Click download link on web page", "Move object",
+    "Resize columns/rows in Excel worksheet", "Get window", "Insert XML element",
+    "Switch", "Stop service", "Start EC2 instance", "Wait for mouse",
+    "Create FTP directory", "Press/release key", "Wait for service", "Wait for image",
+    "Get column name on Excel worksheet", "Detect language of text (Preview)",
+    "Attach disk", "Get password from CyberArk", "Test a desktop flow",
+    "Get keyboard identifier", "Run JavaScript function on web page",
+    "Classify Image", "Loop condition", "Run desktop flow",
+}
+
 # Observed in the running PAD designer. Defaults are native, not guessed.
 ADAPTERS = {
     "Set variable": ("Variables", "LanguageConstructs.Assign", {
@@ -292,6 +319,136 @@ ADAPTERS.update({
         "indentation": ("EditableTextBox", "Indentation per level")}),
 })
 
+ADAPTERS.update({
+    "Run .NET script": ("Scripting", "Scripting.RunDotNetScript", {
+        "references_to_be_loaded": ("EditableTextBox", "References to be loaded")}),
+    "Wait for web page content": ("Browser automation", "Wait.WebAutomation.WaitForWebPageContent", {}),
+    "Get virtual machines": ("Azure", "Azure.GetVirtualMachines", {
+        "resource_group": ("EditableTextBox", "Resource group")}),
+    "Modify user": ("Active Directory", "ActiveDirectory.ModifyUser", {}),
+    "Hover mouse over UI element in window": ("UI automation", "UIAutomation.HoverOnElement", {}),
+    "Close terminal session": ("Terminal emulation", "TerminalEmulation.CloseSession", {}),
+    "Analyze text sentiment (Preview)": ("AI Builder (Preview)", "LanguageConstructs.SentimentAnalysis", {}),
+    "Close SAP connection": ("SAP automation", "SAP.CloseSapConnection", {}),
+    "Hash from file with key": ("Cryptography", "Cryptography.HashFromFileWithKey", {
+        "file_to_hash": ("EditableTextBox", "File to hash")}),
+    "Create object": ("Active Directory", "ActiveDirectory.CreateObject", {}),
+    "Close SQL connection": ("Database", "Database.Close", {}),
+    "Landmark detection": ("Google cognitive", "GoogleCognitive.LandmarkDetectionGoogle", {
+        "image_file_path": ("EditableTextBox", "Image file path")}),
+    "Throw custom error": ("Flow control", "FlowControl.ThrowCustomError", {
+        "error_message": ("EditableTextBox", "Error message")}),
+    "Invoke FTP command": ("FTP", "FTP.InvokeCommand", {
+        "ftp_command": ("EditableTextBox", "FTP command"),
+        "valid_reply_code_s": ("EditableTextBox", "Valid reply code(s)")}),
+    "Close Access": ("Access", "Access.CloseAccess", {}),
+    "Move mouse to image": ("Mouse and keyboard", "MouseAndKeyboard.MoveMouseToImage", {}),
+    "Set screen resolution": ("Workstation", "Workstation.SetScreenResolution", {
+        "monitor_number": ("EditableTextBox", "Monitor number"), "monitor_width": ("EditableTextBox", "Monitor width"),
+        "monitor_height": ("EditableTextBox", "Monitor height"), "monitor_bit_count": ("EditableTextBox", "Monitor bit count"),
+        "monitor_frequency": ("EditableTextBox", "Monitor frequency")}),
+    "Create volume": ("AWS", "AWS.CreateVolume", {}),
+    "Retrieve email messages": ("Email", "Email.RetrieveEmails", {
+        "imap_server": ("EditableTextBox", "IMAP server"), "port": ("EditableTextBox", "Port"),
+        "user_name": ("EditableTextBox", "User name")}),
+    "OCR": ("Microsoft cognitive", "MicrosoftCognitive.OCRMicrosoft", {
+        "image_file": ("EditableTextBox", "Image file"), "language": ("EditableTextBox", "Language"),
+        "detect_orientation": ("EditableTextBox", "Detect orientation")}),
+    "Invoke LLM": ("LLM", "LLM.InvokeLLM", {}),
+    "Run application": ("System", "System.RunApplication", {
+        "application_path": ("EditableTextBox", "Application path"),
+        "command_line_arguments": ("EditableTextBox", "Command line arguments"),
+        "working_folder": ("EditableTextBox", "Working folder")}),
+    "Safe search detection": ("Google cognitive", "GoogleCognitive.SafeSearchDetectionGoogle", {
+        "image_file": ("EditableTextBox", "Image file")}),
+    "Download file(s) from FTP": ("FTP", "FTP.DownloadFiles", {
+        "download_into_folder": ("EditableTextBox", "Download into folder"),
+        "file_s_to_download": ("EditableTextBox", "File(s) to download")}),
+    "Save PowerPoint": ("PowerPoint", "PowerPoint.SavePowerPoint", {}),
+    "Get available EC2 instances": ("AWS", "AWS.GetAvailableEC2Instances", {}),
+    "Close CMD session": ("CMD session", "Cmd.Close", {}),
+    "Remove XML element": ("XML", "XML.RemoveElement", {"xpath_query": ("EditableTextBox", "XPath query")}),
+    "Label detection": ("Google cognitive", "GoogleCognitive.LabelDetectionGoogle", {
+        "image_file": ("EditableTextBox", "Image file")}),
+    "Send Exchange email message": ("Exchange Server", "Exchange.SendMessage", {
+        "from": ("EditableTextBox", "From"), "sender_display_name": ("EditableTextBox", "Sender display name"),
+        "to": ("EditableTextBox", "To"), "cc": ("EditableTextBox", "CC"), "bcc": ("EditableTextBox", "BCC"),
+        "subject": ("EditableTextBox", "Subject"), "body": ("EditableTextBox", "Body"),
+        "attachment_s": ("EditableTextBox", "Attachment(s)")}),
+    "Save Outlook email messages": ("Outlook", "Outlook.SaveOutlookEmailMessages", {
+        "account": ("EditableTextBox", "Account"), "email_message_s_to_save": ("EditableTextBox", "Email message(s) to save"),
+        "save_email_message_s_to": ("EditableTextBox", "Save email message(s) to")}),
+    "Get table range from Excel worksheet": ("Excel", "Excel.GetTableRange", {
+        "table_name": ("EditableTextBox", "Table Name")}),
+    "Take screenshot of UI element": ("UI automation", "UIAutomation.TakeScreenshotOfUIElement", {}),
+    "Attach to running Excel": ("Excel", "Excel.Attach", {}),
+    "Delete disk": ("Azure", "Azure.DeleteDisk", {
+        "disk_name": ("EditableTextBox", "Disk name"), "resource_group": ("EditableTextBox", "Resource group")}),
+    "Update work queue item processing notes": ("Work queues", "WorkQueues.UpdateProcessingNotes", {}),
+    "Update work queue item": ("Work queues", "WorkQueues.UpdateWorkQueueItem", {}),
+    "Copy Excel worksheet": ("Excel", "Excel.CopyExcelWorksheet", {
+        "worksheet_name": ("EditableTextBox", "Worksheet name"), "worksheet_new_name": ("EditableTextBox", "Worksheet new name")}),
+    "If process": ("System", "If.System.IfProcess", {}),
+    "Show desktop": ("Workstation", "Workstation.ShowDesktop", {}),
+    "Get group info": ("Active Directory", "ActiveDirectory.GetGroupInfo", {}),
+    "Get selected cell range from Excel worksheet": ("Excel", "Excel.GetSelectedCellRange", {}),
+    "End region": ("Flow control", "LanguageConstructs.EndRegion", {}),
+    "Get UI control": ("UI automation", "UIAutomation.GetUIControl", {}),
+    "Hash text with key": ("Cryptography", "Cryptography.HashTextWithKey", {
+        "text_to_hash": ("EditableTextBox", "Text to hash")}),
+    "Close Outlook": ("Outlook", "Outlook.Close", {}),
+    "Change working directory": ("FTP", "FTP.ChangeWorkingDirectory", {
+        "set_working_directory_to": ("EditableTextBox", "Set working directory to")}),
+    "Stop virtual machine": ("Azure", "Azure.StopVirtualMachine", {
+        "virtual_machine_name": ("EditableTextBox", "Virtual machine name"),
+        "resource_group": ("EditableTextBox", "Resource group")}),
+    "Describe image": ("Microsoft cognitive", "MicrosoftCognitive.DescribeImageMicrosoft", {
+        "image_file": ("EditableTextBox", "Image file"), "max_candidates": ("EditableTextBox", "Max candidates")}),
+    "Move mouse to text on screen (OCR)": ("Mouse and keyboard", "MouseAndKeyboard.MoveMouseToTextOnScreenWithOCR", {
+        "text_to_find": ("EditableTextBox", "Text to find"), "occurrence": ("EditableTextBox", "Occurrence")}),
+    "Delete FTP file": ("FTP", "FTP.DeleteFiles", {"files_to_delete": ("EditableTextBox", "Files to delete")}),
+    "Get screen resolution": ("Workstation", "Workstation.GetScreenResolution", {
+        "monitor_number": ("EditableTextBox", "Monitor number")}),
+    "Print document": ("Workstation", "Workstation.PrintDocument", {"document_to_print": ("EditableTextBox", "Document to print")}),
+    "Rename object": ("Active Directory", "ActiveDirectory.RenameObject", {}),
+    "Click download link on web page": ("Browser automation", "WebAutomation.ClickDownloadLink", {
+        "destination_folder": ("EditableTextBox", "Destination folder")}),
+    "Move object": ("Active Directory", "ActiveDirectory.MoveObject", {}),
+    "Resize columns/rows in Excel worksheet": ("Excel", "Excel.ResizeColumnsOrRows", {
+        "column": ("EditableTextBox", "Column")}),
+    "Get window": ("UI automation", "UIAutomation.GetWindow", {}),
+    "Insert XML element": ("XML", "XML.InsertElement", {
+        "xpath_query": ("EditableTextBox", "XPath query"), "xml_element_to_insert": ("EditableTextBox", "XML element to insert")}),
+    "Switch": ("Conditionals", "LanguageConstructs.Switch", {"value_to_check": ("EditableTextBox", "Value to check")}),
+    "Stop service": ("Windows services", "Services.Stop", {}),
+    "Start EC2 instance": ("AWS", "AWS.StartEC2Instance", {}),
+    "Wait for mouse": ("Mouse and keyboard", "Wait.MouseAndKeyboard.WaitForMouse", {}),
+    "Create FTP directory": ("FTP", "FTP.CreateDirectory", {}),
+    "Press/release key": ("Mouse and keyboard", "MouseAndKeyboard.PressReleaseKey", {}),
+    "Wait for service": ("Windows services", "Wait.Services.WaitForService", {}),
+    "Wait for image": ("UI automation", "Wait.UIAutomation.WaitForImage", {
+        "tolerance": ("EditableTextBox", "Tolerance")}),
+    "Get column name on Excel worksheet": ("Excel", "Excel.GetColumnName", {
+        "column_number": ("EditableTextBox", "Column number")}),
+    "Detect language of text (Preview)": ("AI Builder (Preview)", "LanguageConstructs.LanguageDetection", {}),
+    "Attach disk": ("Azure", "Azure.AttachDisk", {
+        "virtual_machine_name": ("EditableTextBox", "Virtual machine name"),
+        "vm_resource_group": ("EditableTextBox", "VM resource group"), "disk_name": ("EditableTextBox", "Disk name"),
+        "disk_s_resource_group": ("EditableTextBox", "Disk's resource group")}),
+    "Get password from CyberArk": ("CyberArk", "CyberArk.GetPassword", {}),
+    "Test a desktop flow": ("Testing", "LanguageConstructs.RunTestFlow", {}),
+    "Get keyboard identifier": ("Mouse and keyboard", "MouseAndKeyboard.GetKeyboardLayout", {}),
+    "Run JavaScript function on web page": ("Browser automation", "WebAutomation.ExecuteJavascript", {}),
+    "Classify Image": ("IBM cognitive", "IBMCognitive.ClassifyImageIBM", {
+        "version_date": ("EditableTextBox", "Version date"), "instance_id": ("EditableTextBox", "Instance ID"),
+        "image_file_path": ("EditableTextBox", "Image file path"), "owners": ("EditableTextBox", "Owners"),
+        "classifier_ids": ("EditableTextBox", "Classifier IDs"), "threshold": ("EditableTextBox", "Threshold"),
+        "language": ("EditableTextBox", "Language")}),
+    "Loop condition": ("Loops", "LanguageConstructs.While", {
+        "first_operand": ("EditableTextBox", "First operand"), "second_operand": ("EditableTextBox", "Second operand")}),
+    "Run desktop flow": ("Run flow", "LanguageConstructs.RunFlow", {}),
+})
+
 ADAPTER_MATURITY = {
     "Set variable": "native_verified",
     "Wait": "native_verified",
@@ -451,6 +608,86 @@ ACTION_IDS.update({
     "Write XML to file": "pad.action.867d8d14a3b5ab4d6c91",
 })
 
+ACTION_IDS.update({
+    "Run .NET script": "pad.action.0072da4baf58d12f4e14",
+    "Wait for web page content": "pad.action.0220dc07048bb7b91c6a",
+    "Get virtual machines": "pad.action.03f2f577e570c9abaf49",
+    "Modify user": "pad.action.03f9681fe44a71c85e84",
+    "Hover mouse over UI element in window": "pad.action.0412aedaff7dd1eec424",
+    "Close terminal session": "pad.action.045ffad0203cdd8adc76",
+    "Analyze text sentiment (Preview)": "pad.action.0540fb12550358ce2ebf",
+    "Close SAP connection": "pad.action.06e3ce8704b8753a0377",
+    "Hash from file with key": "pad.action.0714522006055a251cf6",
+    "Create object": "pad.action.074f2b3c002303a781db",
+    "Close SQL connection": "pad.action.09aa0c9abe79745d0196",
+    "Landmark detection": "pad.action.0ad56bd4414973860fbf",
+    "Throw custom error": "pad.action.0b88a1228ee6bd21af30",
+    "Invoke FTP command": "pad.action.0baabfb096127fc4cfaa",
+    "Close Access": "pad.action.0bdd923d4602b3f13696",
+    "Move mouse to image": "pad.action.0c2a22ba8ae3dc472701",
+    "Set screen resolution": "pad.action.0c4d96fbe60e7e77bcf2",
+    "Create volume": "pad.action.0e3575257806c459a73a",
+    "Retrieve email messages": "pad.action.0e63ce8b4eb4ad4918e5",
+    "OCR": "pad.action.0ecd94791601beae999d",
+    "Invoke LLM": "pad.action.101900d0dc4bd26884d9",
+    "Run application": "pad.action.11d992609bc7a77b7665",
+    "Safe search detection": "pad.action.11f6314dedc709d841ff",
+    "Download file(s) from FTP": "pad.action.11fe94abc84b2a3d8a1b",
+    "Save PowerPoint": "pad.action.12a4919281723b7a25d6",
+    "Get available EC2 instances": "pad.action.132b3036a539d127cf23",
+    "Close CMD session": "pad.action.139c89bfe28bef83cb8f",
+    "Remove XML element": "pad.action.15b6e34c4e4f74dc8500",
+    "Label detection": "pad.action.16cf74128ffa5e7595d9",
+    "Send Exchange email message": "pad.action.17974fe74d937a2e9563",
+    "Save Outlook email messages": "pad.action.17ad6e9792c43b73e349",
+    "Get table range from Excel worksheet": "pad.action.1821a16307722fe0e4a6",
+    "Take screenshot of UI element": "pad.action.182cfff09cefe4deee08",
+    "Attach to running Excel": "pad.action.184d947634842b56fa32",
+    "Delete disk": "pad.action.19eb6c25d8675af47498",
+    "Update work queue item processing notes": "pad.action.1a647afe667fe787d08a",
+    "Update work queue item": "pad.action.1b429c8c9b1117644314",
+    "Copy Excel worksheet": "pad.action.1c3a5f5ec30afab4a45a",
+    "If process": "pad.action.1d6f1dbb18bd6bd996f5",
+    "Show desktop": "pad.action.1d92640ee5a14937fafb",
+    "Get group info": "pad.action.1e4f0a0e6c63f91a39b9",
+    "Get selected cell range from Excel worksheet": "pad.action.1e6cd7279ffe26556cc0",
+    "End region": "pad.action.20e421385b0a2faba13d",
+    "Get UI control": "pad.action.21a89521198284b8e32a",
+    "Hash text with key": "pad.action.2416ed1fc6a31b48a88f",
+    "Close Outlook": "pad.action.24954c39d89422bf0800",
+    "Change working directory": "pad.action.253cd7b6d4ee7fcf2c1e",
+    "Stop virtual machine": "pad.action.256b6d09c10549b14770",
+    "Describe image": "pad.action.25f17f94379f5a316e3c",
+    "Move mouse to text on screen (OCR)": "pad.action.264e95b1fac2b43223c9",
+    "Delete FTP file": "pad.action.26c7f97f0d8e33ac7d93",
+    "Get screen resolution": "pad.action.281f01e162c2ab85de99",
+    "Print document": "pad.action.2833522b613e0603d9bf",
+    "Rename object": "pad.action.289b54dc8b745da5514b",
+    "Click download link on web page": "pad.action.28ac54ab335885fce2f4",
+    "Move object": "pad.action.293d4fa2dd90fd933f51",
+    "Resize columns/rows in Excel worksheet": "pad.action.29467ea487dc86df9b87",
+    "Get window": "pad.action.29481e4bb09a79d84309",
+    "Insert XML element": "pad.action.29ea827a8c95bebe0402",
+    "Switch": "pad.action.2a0133b9e8fad9d673c9",
+    "Stop service": "pad.action.2a2c70617bf2e7534afd",
+    "Start EC2 instance": "pad.action.2b4dafd4b3a8ef86e2da",
+    "Wait for mouse": "pad.action.2c497c4aaf80248cbd35",
+    "Create FTP directory": "pad.action.2cfbb9eef281ae06a5e6",
+    "Press/release key": "pad.action.2dc15eb99236d004f406",
+    "Wait for service": "pad.action.2dee9fe37435ad80156a",
+    "Wait for image": "pad.action.2e2a8cf3e1046a95e831",
+    "Get column name on Excel worksheet": "pad.action.2ee5741e7c1ef58d4684",
+    "Detect language of text (Preview)": "pad.action.2f05297a5a7baf46cda7",
+    "Attach disk": "pad.action.2f5f122656ff1af534a2",
+    "Get password from CyberArk": "pad.action.2fddc25df6c29b230a68",
+    "Test a desktop flow": "pad.action.3085c6e5a91a1c52a4d1",
+    "Get keyboard identifier": "pad.action.30cdcf97d6c5c343c19a",
+    "Run JavaScript function on web page": "pad.action.30dff8e765dac1852380",
+    "Classify Image": "pad.action.36ebf285eb2d95ed6b40",
+    "Loop condition": "pad.action.37b7b1d24dc0be70fd60",
+    "Run desktop flow": "pad.action.38095fb580382decab38",
+})
+
 def valid_flow_name(name):
     return 1 <= len(name) <= 80 and name == name.strip() and name.isprintable()
 
@@ -600,6 +837,86 @@ ACTION_SCHEMAS.update({
     "Write XML to file": ({"xml_document", "file_path", "indentation"}, {"format_xml"}),
 })
 
+ACTION_SCHEMAS.update({
+    "Run .NET script": ({"references_to_be_loaded"}, set()),
+    "Wait for web page content": (set(), {"check_ui_element_state"}),
+    "Get virtual machines": ({"resource_group"}, {"output_variable"}),
+    "Modify user": (set(), set()),
+    "Hover mouse over UI element in window": (set(), set()),
+    "Close terminal session": (set(), set()),
+    "Analyze text sentiment (Preview)": (set(), set()),
+    "Close SAP connection": (set(), set()),
+    "Hash from file with key": ({"file_to_hash"}, {"output_variable"}),
+    "Create object": (set(), set()),
+    "Close SQL connection": (set(), set()),
+    "Landmark detection": ({"image_file_path"}, {"output_variable"}),
+    "Throw custom error": ({"error_message"}, set()),
+    "Invoke FTP command": ({"ftp_command", "valid_reply_code_s"}, {"output_variable"}),
+    "Close Access": (set(), set()),
+    "Move mouse to image": (set(), {"output_variable", "send_a_click_after_moving_mouse"}),
+    "Set screen resolution": ({"monitor_number", "monitor_width", "monitor_height", "monitor_bit_count", "monitor_frequency"}, set()),
+    "Create volume": (set(), set()),
+    "Retrieve email messages": ({"imap_server", "port", "user_name"}, {"output_variable", "enable_ssl", "accept_untrusted_certificates"}),
+    "OCR": ({"image_file", "language", "detect_orientation"}, {"output_variable"}),
+    "Invoke LLM": (set(), set()),
+    "Run application": ({"application_path", "command_line_arguments", "working_folder"}, {"output_variable"}),
+    "Safe search detection": ({"image_file"}, {"output_variable"}),
+    "Download file(s) from FTP": ({"download_into_folder", "file_s_to_download"}, set()),
+    "Save PowerPoint": (set(), set()),
+    "Get available EC2 instances": (set(), set()),
+    "Close CMD session": (set(), set()),
+    "Remove XML element": ({"xpath_query"}, set()),
+    "Label detection": ({"image_file"}, {"output_variable"}),
+    "Send Exchange email message": ({"from", "sender_display_name", "to", "cc", "bcc", "subject", "body", "attachment_s"}, {"body_is_html"}),
+    "Save Outlook email messages": ({"account", "email_message_s_to_save", "save_email_message_s_to"}, {"output_variable"}),
+    "Get table range from Excel worksheet": ({"table_name"}, {"output_variable", "is_pivot"}),
+    "Take screenshot of UI element": (set(), set()),
+    "Attach to running Excel": (set(), {"output_variable"}),
+    "Delete disk": ({"disk_name", "resource_group"}, set()),
+    "Update work queue item processing notes": (set(), set()),
+    "Update work queue item": (set(), set()),
+    "Copy Excel worksheet": ({"worksheet_name", "worksheet_new_name"}, set()),
+    "If process": (set(), {"from_user"}),
+    "Show desktop": (set(), set()),
+    "Get group info": (set(), set()),
+    "Get selected cell range from Excel worksheet": (set(), {"output_variable"}),
+    "End region": (set(), set()),
+    "Get UI control": (set(), {"output_variable"}),
+    "Hash text with key": ({"text_to_hash"}, {"output_variable"}),
+    "Close Outlook": (set(), set()),
+    "Change working directory": ({"set_working_directory_to"}, set()),
+    "Stop virtual machine": ({"virtual_machine_name", "resource_group"}, set()),
+    "Describe image": ({"image_file", "max_candidates"}, {"output_variable"}),
+    "Move mouse to text on screen (OCR)": ({"text_to_find", "occurrence"}, {"output_variable", "is_regular_expression"}),
+    "Delete FTP file": ({"files_to_delete"}, set()),
+    "Get screen resolution": ({"monitor_number"}, {"output_variable"}),
+    "Print document": ({"document_to_print"}, set()),
+    "Rename object": (set(), set()),
+    "Click download link on web page": ({"destination_folder"}, {"output_variable"}),
+    "Move object": (set(), set()),
+    "Resize columns/rows in Excel worksheet": ({"column"}, set()),
+    "Get window": (set(), {"output_variable", "bring_window_to_front"}),
+    "Insert XML element": ({"xpath_query", "xml_element_to_insert"}, set()),
+    "Switch": ({"value_to_check"}, set()),
+    "Stop service": (set(), set()),
+    "Start EC2 instance": (set(), set()),
+    "Wait for mouse": (set(), set()),
+    "Create FTP directory": (set(), set()),
+    "Press/release key": (set(), {"control", "alt", "shift", "win"}),
+    "Wait for service": (set(), set()),
+    "Wait for image": ({"tolerance"}, {"output_variable", "wait_for_all_images"}),
+    "Get column name on Excel worksheet": ({"column_number"}, {"output_variable"}),
+    "Detect language of text (Preview)": (set(), set()),
+    "Attach disk": ({"virtual_machine_name", "vm_resource_group", "disk_name", "disk_s_resource_group"}, {"disk_is_managed"}),
+    "Get password from CyberArk": (set(), set()),
+    "Test a desktop flow": (set(), set()),
+    "Get keyboard identifier": (set(), {"output_variable"}),
+    "Run JavaScript function on web page": (set(), {"output_variable"}),
+    "Classify Image": ({"version_date", "instance_id", "image_file_path", "owners", "classifier_ids", "threshold", "language"}, {"output_variable"}),
+    "Loop condition": ({"first_operand", "second_operand"}, set()),
+    "Run desktop flow": (set(), set()),
+})
+
 class ActionSpec(StrictModel):
     action: str
     parameters: dict[str, Annotated[str, Field(max_length=16384)]] = Field(default_factory=dict)
@@ -634,6 +951,10 @@ class ActionSpec(StrictModel):
             "use_regular_expression", "use_uppercase", "use_lowercase", "use_digits",
             "use_symbols", "ignore_case", "sort_by_properties", "all_matches",
             "match_case", "match_entire_cell", "get_first_value_only", "format_xml",
+            "check_ui_element_state", "send_a_click_after_moving_mouse", "enable_ssl",
+            "accept_untrusted_certificates", "body_is_html", "is_pivot", "from_user",
+            "is_regular_expression", "bring_window_to_front", "disk_is_managed",
+            "control", "alt", "shift", "win", "wait_for_all_images",
         }
         for key in toggle_names & keys:
             if self.parameters[key].casefold() not in {"on", "off", "true", "false", "yes", "no"}:
@@ -1515,7 +1836,8 @@ class Authoring:
         started=time.monotonic()
         root,meta,name=self._designer(hwnd)
         self._policy(name)
-        if spec.action in PHASE2_ACTION_NAMES or spec.action in PHASE3_ACTION_NAMES or spec.action in PHASE4_ACTION_NAMES:
+        if (spec.action in PHASE2_ACTION_NAMES or spec.action in PHASE3_ACTION_NAMES
+                or spec.action in PHASE4_ACTION_NAMES or spec.action in PHASE5_ACTION_NAMES):
             mapped=set(ADAPTERS[spec.action][2])
             generic_outputs={
                 "output_variable", "output_position", "output_matched_text",
@@ -1527,6 +1849,10 @@ class Authoring:
                 "match_case", "use_uppercase", "use_lowercase", "use_digits", "use_symbols",
                 "sort_by_properties", "all_matches", "match_entire_cell",
                 "get_first_value_only", "format_xml",
+                "check_ui_element_state", "send_a_click_after_moving_mouse", "enable_ssl",
+                "accept_untrusted_certificates", "body_is_html", "is_pivot", "from_user",
+                "is_regular_expression", "bring_window_to_front", "disk_is_managed",
+                "control", "alt", "shift", "win", "wait_for_all_images",
             }
             unsupported=set(spec.parameters)-mapped-generic_outputs-toggle_params
             if unsupported:
@@ -1584,6 +1910,8 @@ class Authoring:
         no_dialog = spec.action in {"Else", "Next loop", "Exit loop", "Stop flow",
                                     "Label", "Go to", "On block error", "Get last error",
                                     "Clear clipboard contents"}
+        if spec.action in PHASE5_ACTION_NAMES and not fields:
+            no_dialog = True
         dialog = None
         if no_dialog:
             for key in ("name", "target_label", "output_variable", "output_error_variable"):
@@ -1615,6 +1943,21 @@ class Authoring:
                 "match_entire_cell":"Match entire cell contents:",
                 "get_first_value_only":"Get first value only:",
                 "format_xml":"Format XML:",
+                "check_ui_element_state":"Check UI element state:",
+                "send_a_click_after_moving_mouse":"Send a click after moving mouse:",
+                "enable_ssl":"Enable SSL:",
+                "accept_untrusted_certificates":"Accept untrusted certificates:",
+                "body_is_html":"Body is HTML:",
+                "is_pivot":"Is pivot:",
+                "from_user":"From User:",
+                "is_regular_expression":"Is regular expression:",
+                "bring_window_to_front":"Bring window to front:",
+                "disk_is_managed":"Disk is managed:",
+                "control":"Control:",
+                "alt":"Alt:",
+                "shift":"Shift:",
+                "win":"Win:",
+                "wait_for_all_images":"Wait for all images:",
             }
             for key,label in toggle_labels.items():
                 if key in spec.parameters:
@@ -1707,6 +2050,8 @@ class Authoring:
             preview=[]
             root,meta,name=self._designer(hwnd)
             state=self._snapshot(root,meta)
+            if expected_count is not None and state["action_count"] != expected_count:
+                fail("FLOW_CHANGED","Action count changed from the expected batch checkpoint.")
             for step in steps:
                 preview.append({"step_id":step.step_id,"action":step.action.action,
                                 "dry_run":True,"before_index":step.before_index,
@@ -1719,10 +2064,12 @@ class Authoring:
         completed=[]
         root,meta,name=self._designer(hwnd)
         state=self._snapshot(root,meta)
+        if expected_count is not None and state["action_count"] != expected_count:
+            fail("FLOW_CHANGED","Action count changed from the expected batch checkpoint.")
         for step in steps:
             try:
                 result=self.add(hwnd,step.action,False,True,
-                                expected_count=expected_count,
+                                expected_count=state["action_count"],
                                 before_index=step.before_index,
                                 parent_id=step.parent_step_id,
                                 branch=step.branch)
@@ -1730,7 +2077,7 @@ class Authoring:
                 return {"ok":False,"error":{"code":exc.code,"message":exc.message,
                                              "failed_step_id":step.step_id,
                                              "completed_step_ids":completed,
-                                             "pending_step_ids":[x.step_id for x in steps[len(completed):]],
+                                             "pending_step_ids":[x.step_id for x in steps[len(completed)+1:]],
                                              "failed_phase":"commit_or_verification",
                                              "observed":self._snapshot(root,meta)},
                         "completed":completed,"failed":[step.step_id],
